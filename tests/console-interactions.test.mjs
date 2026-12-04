@@ -13,17 +13,19 @@ import * as citations from "../app/evidence-citations.ts";
 import * as preflight from "../app/preflight-target-review.ts";
 import * as recovery from "../app/recovery-verification.ts";
 import * as incidentStream from "../app/incident-stream.ts";
+import { consoleViewModules } from "./console-view-modules.mjs";
 
 // Offline demo interactions of the actual console (no orchestrator configured).
 // Hooks are replaced so the parent can be driven directly; timers are captured
 // so the demo replay can be stepped deterministically.
+const options = { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } };
 const source = await readFile(new URL("../app/IncidentConsole.tsx", import.meta.url), "utf8");
-const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
+const compiled = ts.transpileModule(source, options).outputText;
 const nativeRequire = createRequire(import.meta.url);
 const stubPanel = () => null;
 
 function load(react, env = {}) {
-  const imports = { react, "./console-auth": consoleAuth, "./incident-list": incidentList, "./approval-recovery": approvals, "./incident-location": location,
+  const imports = { ...consoleViewModules(react), react, "./console-auth": consoleAuth, "./incident-list": incidentList, "./approval-recovery": approvals, "./incident-location": location,
     "./evidence-citations": citations, "./preflight-target-review": preflight, "./recovery-verification": recovery,
     "./incident-stream": incidentStream };
   for (const name of ["EvidenceExplorer", "ActionEvidenceReview", "PreflightTargetReview", "DeploymentEventTimeline", "DependencyImpactList",
@@ -71,7 +73,13 @@ test("demo snapshot renders working controls instead of inert decoration", () =>
   assert.doesNotMatch(html, /<button[^>]*class="(?:env-button|avatar)"/);
   assert.match(html, /<span class="env-button"/);
   assert.match(html, /aria-label="Copy remediation command"/);
-  assert.match(html, /class="metric-chart warning inspectable" role="img" aria-label="P95 latency trend\. Use arrow keys to read samples\." tabindex="0"/);
+  // Every signal shares one keyboard-readable clock, and the citations are pinned to it.
+  assert.match(html, /class="tl-capture inspectable" role="img" aria-label="Evidence timeline, 13:43 to 14:21 SGT: p95 latency, Error rate, DB pool in use, Pool timeouts\. Use arrow keys to read samples\." tabindex="0"/);
+  for (const n of [1, 2, 3]) assert.match(html, new RegExp(`<a class="tl-pin" href="#citation-${n}" data-n="${n}"`));
+  for (const n of [1, 2, 3]) assert.match(html, new RegExp(`<li id="citation-${n}" class="citation" data-n="${n}"`));
+  // The lifecycle names the gate the demo is waiting at.
+  assert.match(html, /<li class="stage approval current" aria-current="step">/);
+  assert.match(html, /HUMAN APPROVAL REQUIRED/);
   // The command is tokenised so flags never split, but its text is unchanged.
   assert.match(html, /<span>--to-revision=141<\/span>/);
   const command = html.match(/<span>\$<\/span><code>(.*?)<\/code>/s)[1].replace(/<[^>]+>/g, "");
@@ -81,7 +89,9 @@ test("demo snapshot renders working controls instead of inert decoration", () =>
 test("Analyze replays the demo workflow locally, step by step, without contacting a backend", async () => {
   const ui = harness();
   let tree = ui.render();
-  assert.equal(ui.steps(tree), "complete complete complete complete running queued");
+  // The demo opens on the finished diagnosis, waiting for a human decision.
+  assert.equal(ui.steps(tree), "complete complete complete complete complete complete");
+  assert.match(ui.text(ui.find(tree, item => item.props?.className?.startsWith("incident-status"))), /Awaiting approval/);
   ui.find(tree, item => item.type === "form").props.onSubmit({ preventDefault() {} });
 
   tree = ui.render();
@@ -107,11 +117,24 @@ test("Analyze replays the demo workflow locally, step by step, without contactin
   tree = ui.render();
   assert.equal(ui.steps(tree), "complete complete complete complete complete complete");
   assert.match(ui.text(ui.find(tree, item => item.props?.className === "api-notice connected")), /rollback is proposed and held for human approval/);
-  assert.match(ui.text(ui.find(tree, item => item.props?.className === "investigating")), /Awaiting approval/);
+  assert.match(ui.text(ui.find(tree, item => item.props?.className?.startsWith("incident-status"))), /Awaiting approval/);
   assert.equal(ui.find(tree, item => item.type === "section" && item.props.className?.includes("remediation-panel")).props.inert, undefined);
   // Approval stays gated by the unknown demo preflight; rejection stays available.
   assert.equal(ui.find(tree, item => item.props?.className === "approve-button").props.disabled, true);
   assert.notEqual(ui.find(tree, item => item.props?.className === "reject-button").props.disabled, true);
+});
+
+test("rejecting in the demo records nothing and the lifecycle closes the gate", () => {
+  const ui = harness();
+  let tree = ui.render();
+  const stages = () => ui.find(ui.render(), item => Array.isArray(item.props?.stages)).props.stages.map(stage => `${stage.key}:${stage.state}`);
+  assert.deepEqual(stages(), ["signal:done", "diagnosis:done", "proposal:done", "approval:current", "execution:pending", "recovery:pending"]);
+  ui.find(tree, item => item.props?.className === "reject-button").props.onClick();
+  tree = ui.render();
+  assert.match(ui.text(ui.find(tree, item => item.props?.className === "decision rejected")),
+    /Demo choice only\. No production change was made and nothing was recorded\./);
+  assert.match(ui.text(ui.find(tree, item => item.props?.className?.startsWith("incident-status"))), /Rejected/);
+  assert.deepEqual(stages(), ["signal:done", "diagnosis:done", "proposal:done", "approval:done", "execution:skipped", "recovery:skipped"]);
 });
 
 test("command palette exposes navigation, replay and copy commands for the demo", () => {

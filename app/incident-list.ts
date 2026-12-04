@@ -63,3 +63,9 @@ export function relativeTime(iso: string, now: number): string {
   if (seconds < 86_400) return `${Math.floor(seconds / 3600)}h ago`;
   return `${Math.floor(seconds / 86_400)}d ago`;
 }
+
+/** A status code as a sentence-case label: "waiting_approval" → "Waiting approval". */
+export function statusLabel(status: string): string {
+  const text = status.replaceAll("_", " ");
+  return text ? text[0].toUpperCase() + text.slice(1) : text;
+}
