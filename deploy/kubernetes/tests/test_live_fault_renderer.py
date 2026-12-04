@@ -112,3 +112,12 @@ def test_opt_in_full_chain_sends_checkout_traffic_to_risk_without_mutating_base(
 def test_bad_tags_fail_before_output(tag):
     with pytest.raises(ValueError):
         renderer.render([], tag=tag)
+
+
+def test_tempo_receiver_restricts_zstd_and_grpc_to_localhost():
+    tempo = yaml.safe_load((ROOT / 'fault-lab/observability/tempo.yml').read_text())
+    protocols = tempo['distributor']['receivers']['otlp']['protocols']
+    assert protocols['grpc']['endpoint'] == '127.0.0.1:4317'
+    assert protocols['http']['compression_algorithms'] == ['', 'gzip']
+    collector = yaml.safe_load((ROOT / 'fault-lab/observability/otel-collector.yml').read_text())
+    assert collector['exporters']['otlphttp/tempo']['endpoint'] == 'http://tempo:4318'
