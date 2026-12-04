@@ -1,7 +1,7 @@
 {
   "measured_at": [
-    "2026-12-04T01:13:39.351792+00:00",
-    "2026-12-04T01:13:35.194900+00:00"
+    "2026-12-04T14:01:29.106072+00:00",
+    "2026-12-04T14:01:30.912073+00:00"
   ],
   "source_scope_verified": true,
   "source_fingerprint_counts": [
@@ -9,8 +9,8 @@
     41
   ],
   "artifacts": [
-    "evals/results/workflow_benchmark_20261204T011339Z_3d82b7c8.json",
-    "evals/results/cross_service_benchmark_20261204T011335Z_96946f0443304952b0ebc3aaa6685983.json"
+    "evals/results/workflow_benchmark_20261204T140129Z_c24900ad.json",
+    "evals/results/cross_service_benchmark_20261204T140130Z_2817b3183e7647dbb5447499fbc5e6da.json"
   ],
   "single_fault_snapshots": {
     "cases": 150,
@@ -112,9 +112,9 @@
       "zstandard": "0.25.0"
     },
     "release_recipe_sha256": {
-      "container-images.lock.json": "803aabf5fccc8568303655f86e87d415317c9a3065c6e3934c663915dab421fd",
+      "container-images.lock.json": "373b71d8e5f5744ebd2dccdc28519c28e51026d9883df0fea97a0bd6a834b6b4",
       "deploy/images/collector-security/.dockerignore": "84d175a2881b936a15811161fb8aa3a9efc7bd81dc4ab7c4b5ff3357f658c702",
-      "deploy/images/collector-security/Dockerfile": "b4f58f18c87cdc881f4470ff106aa1e7373ef75e0f830fd2efcbf65540c263b3",
+      "deploy/images/collector-security/Dockerfile": "1c38581de0945b86e58beb2409bd258f5adc7f218d7477ffac91da538e31483b",
       "deploy/images/collector-security/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "deploy/images/collector-security/builder-config.yaml": "4724490be2e38d3eee9ad501e207264ec407435f525eb39f1f312254bc968e31",
       "deploy/images/collector-security/collect-module-notices.go": "aa398786bfa146d39ae98f03ba392f88e92e17f65df0a9460faa99605958e8cf",
@@ -122,9 +122,9 @@
       "deploy/images/collector-security/generated/main.go": "55f00e67318bf376d395a55a9c7a1ad47af2c8fb06ff6cd086d09d994c60a1af",
       "deploy/images/collector-security/generated/main_others.go": "0cd81e903710b93f8d16d205678aaeed914f334aaf63a2fda77eae845c7e5bd7",
       "deploy/images/collector-security/generated/main_windows.go": "1e941b0fb681f58969660b0fc85d905f3c15a735e1212a25c76c336b604ade2c",
-      "deploy/images/collector-security/generated-source-manifest.json": "e162de71ee54225149d7787dba1e3945746437e3a3cfb25a724f9215733546de",
-      "deploy/images/collector-security/go.mod": "bdb8011dbbfea6940663de40fc5e7740a4cc7d18990786048157eabbff07ea9e",
-      "deploy/images/collector-security/go.sum": "f6f70bd19c8ba81d4e494149a58a70e9007d81f8ff1649c01f3f088fb7bec895",
+      "deploy/images/collector-security/generated-source-manifest.json": "716cfce7af5ed77fa5cbdd21f4905affbeda3322e06999f3fd5d6a10ab71eb0f",
+      "deploy/images/collector-security/go.mod": "7702b308279147c771920e2a9a90c8c4adc0096d99ab474be93d673dea7febf4",
+      "deploy/images/collector-security/go.sum": "fe278c48e829ded42df3c6b9dae689f69c0ad5acadf150abdbb503d057932e7d",
       "deploy/images/grafana-security/.dockerignore": "53769171b40ef20cb99e35b0100af2334c8299c6a8cc2b57cf6b193af3f5e0ad",
       "deploy/images/grafana-security/Dockerfile": "723d8552326022280b241fed27e3ba8fc3fd52bbf699d22907861bf676be0052",
       "deploy/images/grafana-security/install-patches.sh": "ab558ac4a01d97e39e293d4f9cbc7f64757164e46fd437554e87d1f8a796524b",

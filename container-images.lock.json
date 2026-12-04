@@ -17,7 +17,7 @@
       "opspilot-prometheus:3.15.0-security-20261115",
       "opspilot-loki:3.7.8-security-20261127",
       "opspilot-tempo:2.10.8-security-20261127",
-      "opspilot-collector:0.162.0-security-20261115",
+      "opspilot-collector:0.162.0-security-20261204",
       "opspilot-grafana:12.4.13-security-20261121"
     ],
     "compose.real-pool.yml": [
@@ -64,14 +64,14 @@
   },
   "go_observability_derivatives": {
     "collector": {
-      "local_image_tag": "opspilot-collector:0.162.0-security-20261115",
+      "local_image_tag": "opspilot-collector:0.162.0-security-20261204",
       "context": "deploy/images/collector-security",
       "immutable_parent": "otel/opentelemetry-collector-contrib:0.162.0@sha256:39923a8e431bd1f57be82411999d389fcfe40857492e4365456d97a4c1f74be6",
       "version": "0.162.0",
-      "verified_local_linux_arm64_image_id": "sha256:03d2fd8ca039a8113ca4d085d024ed1ede805256660305eec34d88629ac0331e",
+      "verified_local_linux_arm64_image_id": "sha256:ef608debcdf600f6a97f84f5fef9a007d7fcc9518c1f2c62587fee13b92598af",
       "lock_sha256": {
-        "go.mod": "009b6015f932eab5832c635c73ea51c154c56e6f170111d1dec89543362a751c",
-        "go.sum": "455fecca85abad21d84236bc5bdb9914c7f3cd50bc3b0e2159daf26327167779"
+        "go.mod": "7702b308279147c771920e2a9a90c8c4adc0096d99ab474be93d673dea7febf4",
+        "go.sum": "fe278c48e829ded42df3c6b9dae689f69c0ad5acadf150abdbb503d057932e7d"
       },
       "native_compiler": "go1.26.9",
       "license_scope": "Third-party upstream terms, separate from first-party MIT"
