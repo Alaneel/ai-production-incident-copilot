@@ -88,6 +88,17 @@ Until then, the affected OTLP receivers on 4317 and 4318 are reachable only on t
 
 **Loki.** `github.com/moby/moby/v2` is required only by Loki's `clients/cmd/docker-driver`. It is not linked into the `loki` binary this recipe builds: `go version -m` lists no moby module, and `cmd/loki` imports none of its packages. The advisory concerns encrypted Swarm overlay networks. Raising the module to 2.0.0-beta.25 would also move 63 other modules and raise the `go` directive to 1.26.8. 41 of those modules are linked into the binary, among them memberlist, the Prometheus client, bbolt and the AWS SDK. So the module was left as it is and the alert was dismissed as "vulnerable code not actually used".
 
+## 2026-12-04 UTC npm license inventory refreshed
+
+The [installed npm license inventory](../LICENSES/npm-install-license-inventory.json) no longer matched `package-lock.json`. 12 of its 501 entries named versions the lock had already replaced:
+
+- Next.js and its packages at 16.4.0, and React, React DOM and `react-server-dom-webpack` at 19.2.8. The lock has had Next.js 16.4.5 since 2026-11-17 and React 19.2.9 since 2026-11-11, before the inventory was last committed.
+- `ws` 8.22.0, `cross-spawn` 7.0.6, `minimatch` 11.0.7 and `terser` 5.51.2, which the npm security updates of 2026-12-02 and 2026-12-03 changed only in the lock.
+
+The inventory was regenerated from a clean `npm ci --ignore-scripts` install of the current lock on macOS arm64, which is the basis of the existing file. There is one entry for each lock path installed on that platform, and each entry takes its license from the lock. Only those 12 entries changed, and every license is unchanged. Nothing checks this file automatically, so a dependency change must regenerate it.
+
+Native `npm audit` reported no advisories for the current lock on 2026-12-04 UTC. That includes no record for `braces 3.0.3`, which is still in the graph. Why npm no longer reports it was not investigated, so the braces disposition below still applies. The Console/platform row in the table above still describes the 2026-10-14 release candidate.
+
 ## Remaining unfixed build advisory: conditionally mitigated
 
 Final native `npm audit` reports **eight High inherited package records, zero Critical/Moderate/Low**. These eight records reduce to one vulnerable package/advisory: `braces 3.0.3`, [CVE-2026-93687 / GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm). The reviewed affected range is <= 3.0.3, no patched version is listed, and the official registry's latest remains 3.0.3. The vulnerable upstream package has not been declared fixed. `fflate 0.8.3` removed its separate malformed-ZIP finding; forced npm suggestions to downgrade Next/Vinext were rejected.
