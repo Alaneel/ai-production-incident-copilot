@@ -1,5 +1,5 @@
 {
-  "scope": "Official OCB 0.162.0 generated source, with security dependency updates; the updated lock has not yet been verified in a container build",
+  "scope": "Official OCB 0.162.0 generated source, with security dependency updates; the updated lock was verified in a local linux/arm64 container build on 2026-12-04",
   "generated_at": "2026-10-14T13:54:36.253358+00:00",
   "bootstrap_image_id": "sha256:bc36e2f98d9dc07bb32b47cd43829b59b4b742f56d0375c3bce68a692318f977",
   "builder_version": "0.162.0",
@@ -8,9 +8,9 @@
     "generated/main.go": "55f00e67318bf376d395a55a9c7a1ad47af2c8fb06ff6cd086d09d994c60a1af",
     "generated/main_others.go": "0cd81e903710b93f8d16d205678aaeed914f334aaf63a2fda77eae845c7e5bd7",
     "generated/main_windows.go": "1e941b0fb681f58969660b0fc85d905f3c15a735e1212a25c76c336b604ade2c",
-    "go.mod": "bdb8011dbbfea6940663de40fc5e7740a4cc7d18990786048157eabbff07ea9e",
-    "go.sum": "f6f70bd19c8ba81d4e494149a58a70e9007d81f8ff1649c01f3f088fb7bec895",
+    "go.mod": "7702b308279147c771920e2a9a90c8c4adc0096d99ab474be93d673dea7febf4",
+    "go.sum": "fe278c48e829ded42df3c6b9dae689f69c0ad5acadf150abdbb503d057932e7d",
     "builder-config.yaml": "4724490be2e38d3eee9ad501e207264ec407435f525eb39f1f312254bc968e31"
   },
-  "security_update_note": "Updated configgrpc and confighttp to 1.71.0 and transitively selected dependencies; bootstrap image ID describes the original generated source, not the updated lock."
+  "security_update_note": "Updated configgrpc and confighttp to 1.71.0 (GHSA-vf52-ppm4-c35w) and exporterhelper to 0.165.0 (GHSA-cx3c-rmcx-ff35), with the collector modules those require; bootstrap image ID describes the original generated source, not the updated lock."
 }

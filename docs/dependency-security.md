@@ -64,6 +64,30 @@ The linux/arm64 rebuild matches the previous `…-20261121` image file for file.
 
 The image started the way Compose starts it, kept its data across a restart and passed a compressed dump/restore. The linux/amd64 build could not be checked locally, because the Go toolchain crashes under Docker Desktop's emulator; CI builds the recipe natively on x86_64. The image was not scanned. The PostgreSQL row in the qualification table below still describes the 2026-10-14 image. The [recipe record](../deploy/images/postgres-security/README.md) has the details.
 
+## 2026-12-04 UTC Go recipe Dependabot alerts
+
+GitHub reported five open alerts in the Go image recipes. One was fixed, three wait for Tempo upstream, and one was dismissed:
+
+| Alert | Where | Disposition |
+|---|---|---|
+| `exporterhelper` < 0.164.0, GHSA-cx3c-rmcx-ff35 (Medium) | Collector | **Fixed.** The lock selects 0.165.0, the release paired with the configgrpc/confighttp 1.71.0 already in it. |
+| `configgrpc` and `confighttp` < 1.71.0, GHSA-vf52-ppm4-c35w (High ×2) | Tempo | **Open.** Waits for a Tempo release. |
+| `exporterhelper` < 0.164.0, GHSA-cx3c-rmcx-ff35 (Medium) | Tempo | **Open.** Waits for a Tempo release. |
+| `moby/moby/v2` < 2.0.0-beta.25, GHSA-6m9p-4h64-m6vh (Medium) | Loki | **Dismissed** as vulnerable code not used. |
+
+**Collector.** The change and its checks are in the [recipe record](../deploy/images/collector-security/README.md). The image `opspilot-collector:0.162.0-security-20261204` was built natively on linux/arm64. A test span sent over OTLP/HTTP through the fault-lab pipeline configuration was delivered. The image was not scanned, and the fault-lab and Kubernetes acceptance were not repeated.
+
+**Tempo.** Tempo 2.10.8 pins the collector at 0.150. Two approaches were tried, and neither builds:
+
+- Raising only the three alerted modules fails inside the collector's own `otlpreceiver` and contrib `ottl` 0.150 packages.
+- Raising every collector and contrib module in lockstep to 0.165 fails in Tempo's own `modules/distributor/receiver/shim.go`, whose receiver configuration fields changed.
+
+This recipe keeps upstream server source unchanged, so it was not patched. No Tempo release uses the fixed modules yet: 2.10.10 and 3.1.1 pin collector 0.150 and 0.153. Tempo's `main` already has them, and on 2026-12-03 upstream opened the backports for the 2.10 branch: grafana/tempo#8557 (configgrpc) and grafana/tempo#8558 (confighttp). Once a 2.10 release with them exists, the recipe should move to it.
+
+Until then, the affected OTLP receivers on 4317 and 4318 are reachable only on the Compose network. Compose publishes only Tempo's query port 3200, on loopback. Any container on that network can still reach them.
+
+**Loki.** `github.com/moby/moby/v2` is required only by Loki's `clients/cmd/docker-driver`. It is not linked into the `loki` binary this recipe builds: `go version -m` lists no moby module, and `cmd/loki` imports none of its packages. The advisory concerns encrypted Swarm overlay networks. Raising the module to 2.0.0-beta.25 would also move 63 other modules and raise the `go` directive to 1.26.8. 41 of those modules are linked into the binary, among them memberlist, the Prometheus client, bbolt and the AWS SDK. So the module was left as it is and the alert was dismissed as "vulnerable code not actually used".
+
 ## 2026-12-04 UTC npm license inventory refreshed
 
 The [installed npm license inventory](../LICENSES/npm-install-license-inventory.json) no longer matched `package-lock.json`. 12 of its 501 entries named versions the lock had already replaced:

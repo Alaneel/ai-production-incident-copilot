@@ -192,7 +192,7 @@ services:
   otel-collector:
     build:
       context: deploy/images/collector-security
-    image: opspilot-collector:0.162.0-security-20261115
+    image: opspilot-collector:0.162.0-security-20261204
     command: ["--config=/etc/otelcol/config.yml"]
     volumes:
       - ./fault-lab/observability/otel-collector.yml:/etc/otelcol/config.yml:ro

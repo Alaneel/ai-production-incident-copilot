@@ -247,7 +247,7 @@ kind load docker-image --name <cluster-name> \
   opspilot-prometheus:3.15.0-security-20261115 \
   opspilot-loki:3.7.8-security-20261127 \
   opspilot-tempo:2.10.8-security-20261127 \
-  opspilot-collector:0.162.0-security-20261115
+  opspilot-collector:0.162.0-security-20261204
 ```
 
 These are local tags, not published registry references. Load them into each
