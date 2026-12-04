@@ -343,19 +343,19 @@
   },
   {
     "name": "@next/env",
-    "version": "16.4.0",
+    "version": "16.4.5",
     "license": "MIT",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
   {
     "name": "@next/eslint-plugin-next",
-    "version": "16.4.0",
+    "version": "16.4.5",
     "license": "MIT",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
   {
     "name": "@next/swc-darwin-arm64",
-    "version": "16.4.0",
+    "version": "16.4.5",
     "license": "MIT",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
@@ -1021,7 +1021,7 @@
   },
   {
     "name": "cross-spawn",
-    "version": "7.0.6",
+    "version": "7.1.2",
     "license": "MIT",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
@@ -1291,7 +1291,7 @@
   },
   {
     "name": "eslint-config-next",
-    "version": "16.4.0",
+    "version": "16.4.5",
     "license": "MIT",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
@@ -2107,7 +2107,7 @@
   },
   {
     "name": "minimatch",
-    "version": "11.0.7",
+    "version": "11.0.8",
     "license": "BlueOak-1.0.0",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
@@ -2161,7 +2161,7 @@
   },
   {
     "name": "next",
-    "version": "16.4.0",
+    "version": "16.4.5",
     "license": "MIT",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
@@ -2371,13 +2371,13 @@
   },
   {
     "name": "react",
-    "version": "19.2.8",
+    "version": "19.2.9",
     "license": "MIT",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
   {
     "name": "react-dom",
-    "version": "19.2.8",
+    "version": "19.2.9",
     "license": "MIT",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
@@ -2389,7 +2389,7 @@
   },
   {
     "name": "react-server-dom-webpack",
-    "version": "19.2.8",
+    "version": "19.2.9",
     "license": "MIT",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
@@ -2707,7 +2707,7 @@
   },
   {
     "name": "terser",
-    "version": "5.51.2",
+    "version": "5.51.4",
     "license": "BSD-2-Clause",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
@@ -2959,7 +2959,7 @@
   },
   {
     "name": "ws",
-    "version": "8.22.0",
+    "version": "8.23.1",
     "license": "MIT",
     "scope": "installed lock instance; not a claim all code is bundled"
   },
