@@ -13,6 +13,7 @@ import * as location from "../app/incident-location.ts";
 import * as citations from "../app/evidence-citations.ts";
 import * as preflight from "../app/preflight-target-review.ts";
 import * as recovery from "../app/recovery-verification.ts";
+import { consoleViewModules } from "./console-view-modules.mjs";
 
 const backend = "http://127.0.0.1:8000", question = "为什么 payment-service 今天延迟突然升高？";
 const read = "local-reader-" + "r".repeat(32), operator = "local-operator-" + "o".repeat(32);
@@ -241,7 +242,7 @@ function harness() {
   const fakeLocation = { href: "http://localhost:3128/" };
   const browser = { location: fakeLocation, history: { replaceState(_a, _b, url) { fakeLocation.href = url; } } };
   const stubPanel = () => null;
-  const imports = { react: fakeReact, "./console-auth": consoleAuth, "./incident-list": incidentList, "./approval-recovery": { ...approvals,
+  const imports = { ...consoleViewModules(fakeReact), react: fakeReact, "./console-auth": consoleAuth, "./incident-list": incidentList, "./approval-recovery": { ...approvals,
     sendApproval: async (...args) => { posted.push(args); return { incident: state(1, "rejected"), uncertain: false, error: null }; },
     refreshApproval: async (...args) => { gets.push(args); return { incident: restoredState, uncertain: true, error: null }; } },
     "./incident-location": location, "./evidence-citations": citations, "./preflight-target-review": preflight,

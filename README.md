@@ -10,15 +10,15 @@ OpsPilot correlates metrics, logs, traces, dependencies, deployments and runbook
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/console-overview-dark.png">
-  <img alt="OpsPilot incident console: SEV-2 payment latency regression with p95 latency and error-rate charts marking the v142 deploy, and the agent workflow sidebar" src="docs/screenshots/console-overview-light.png">
+  <img alt="OpsPilot incident console: a SEV-2 payment latency regression stopped at the human-approval stage of its lifecycle, with a plain-language brief and the proposed rollback held behind a hatched approval boundary" src="docs/screenshots/console-overview-light.png">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/console-hypothesis-approval-dark.png">
-  <img alt="Leading hypothesis with cited Prometheus, Loki and deployment evidence, and a rollback proposal held behind a human approval card" src="docs/screenshots/console-hypothesis-approval-light.png">
+  <img alt="Every signal on one clock: p95 latency, error rate, database pool and timeout tracks aligned with the v142 release and the anomaly window, numbered citation pins, and the leading hypothesis beside the approval gate" src="docs/screenshots/console-hypothesis-approval-light.png">
 </picture>
 
-<sub>Console screenshots use the built-in demo incident (no backend connected). The screenshots follow GitHub's light/dark theme; a [phone-width view](docs/screenshots/console-mobile-light.png) is also available. In the running console, **Analyze** replays the demo investigation locally, <kbd>⌘K</kbd> opens a command palette, and the charts read out individual samples on hover or with arrow keys.</sub>
+<sub>Console screenshots use the built-in demo incident (no backend connected). The screenshots follow GitHub's light/dark theme; a [phone-width view](docs/screenshots/console-mobile-light.png) is also available. In the running console, **Replay investigation** replays the demo locally step by step, <kbd>⌘K</kbd> opens a command palette, and the evidence timeline reads every track at one instant on hover or with the arrow keys.</sub>
 
 ## What makes it worth inspecting
 
@@ -91,7 +91,7 @@ Read tools are bounded and authenticated. Retrieved content remains untrusted. A
 - [Orchestrator](services/orchestrator/incident_copilot): state machine, evidence, approvals, persistence, recovery and HTTP/SSE boundary.
 - [MCP server](services/mcp-server/incident_mcp): tool scopes, approval receipts, knowledge retrieval and Kubernetes operations.
 - [Go telemetry gateway](services/telemetry-gateway/internal/gateway): bounded observability adapters and service/deployment discovery.
-- [Console](app/IncidentConsole.tsx): evidence review, proposals, scoped decisions and read-only response recovery.
+- [Console](app/IncidentConsole.tsx): the incident brief, the [evidence timeline](app/evidence-timeline.ts) and [lifecycle](app/incident-lifecycle.ts), scoped decisions and read-only response recovery.
 - [Evaluation runners](evals/README.md): synthetic workflow, retrieval, cross-service and separately credentialed model evaluation.
 - [Fault lab](fault-lab/README.md) and [Kubernetes experiments](deploy/kubernetes/README.md): owned fault injection, current versus historical acceptance and cleanup contracts.
 

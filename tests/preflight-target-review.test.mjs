@@ -13,6 +13,7 @@ import * as recoveryVerification from "../app/recovery-verification.ts";
 import * as consoleAuth from "../app/console-auth.ts";
 import * as incidentList from "../app/incident-list.ts";
 import * as incidentStream from "../app/incident-stream.ts";
+import { consoleViewModules } from "./console-view-modules.mjs";
 
 function target(tool = "restart_deployment") {
   return { tool, service: "payment-service", namespace: "prod-sg", cluster_context: "a".repeat(64),
@@ -206,7 +207,7 @@ async function renderConsole(state) {
   } };
   const stubPanel = () => null;
   const console = await compileComponent("../app/IncidentConsole.tsx", {
-    react: seededReact, "./preflight-target-review": preflight,
+    ...consoleViewModules(seededReact), react: seededReact, "./preflight-target-review": preflight,
     "./PreflightTargetReview": components, "./approval-recovery": recovery,
     "./recovery-verification": recoveryVerification,
     "./incident-location": location, "./evidence-citations": citations,
@@ -233,11 +234,11 @@ test("actual console disables unknown/legacy approval but leaves rejection avail
 
 test("actual console keeps explicit simulation review distinct from server dry-run", async () => {
   const simulation = await renderConsole(incident("restart_deployment", "simulation"));
-  assert.match(simulation, /<b>SIMULATION<\/b>/);
+  assert.match(simulation, /<b class="preflight-badge [a-z]+">SIMULATION<\/b>/);
   assert.match(simulation, /This is a simulated action. No Kubernetes operation will be submitted/);
   assert.match(simulation, /class="approve-button">Approve restart/);
   const live = await renderConsole(incident());
-  assert.match(live, /<b>SERVER DRY RUN<\/b>/);
+  assert.match(live, /<b class="preflight-badge [a-z]+">SERVER DRY RUN<\/b>/);
   assert.match(live, /class="approve-button">Approve restart/);
   assert.doesNotMatch(live, /recovery confirmed|mitigation verified/);
 });
