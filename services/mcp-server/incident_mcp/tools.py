@@ -444,7 +444,7 @@ class ToolRegistry:
         return {
             "results": results,
             "source": "incident-knowledge-index",
-            "corpus": "checked-in-synthetic-fault-lab-v1",
+            "corpus": self.knowledge_index.corpus,
         }
 
     async def _get_recent_deployments(

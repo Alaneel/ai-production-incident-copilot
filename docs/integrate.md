@@ -260,11 +260,73 @@ claude mcp add --transport http opspilot https://opspilot-api.internal/mcp \
 
 See [Use OpsPilot from your coding or ops agent](agents.md) for the tools and the safety properties.
 
+## 7. Cite your own runbooks and postmortems
+
+Diagnoses cite runbooks, past incidents and technical docs next to the telemetry. Out of the box these are the built-in demo documents about the fault-lab services. Point `KNOWLEDGE_DIR` at a folder of your own Markdown and OpsPilot cites those instead:
+
+```bash
+KNOWLEDGE_DIR=./runbooks docker compose -f docker-compose.yml -f compose.connect.yml -f compose.knowledge.yml up --build
+```
+
+[`compose.knowledge.yml`](../compose.knowledge.yml) mounts the folder read-only into the MCP server. On Kubernetes, use a ConfigMap; see [Cite your own runbooks](kubernetes.md#cite-your-own-runbooks). Set `KNOWLEDGE_INCLUDE_BUILTIN=true` to keep the demo documents as well.
+
+**Layout.** Every `.md` or `.markdown` file under the folder is read. Hidden files and folders are skipped, as are links that resolve outside the folder. Each `## ` section becomes one searchable entry; text before the first section is its *Overview*. The type comes from the folder name unless front matter says otherwise:
+
+| Folder name contains | Type | Cited as |
+|---|---|---|
+| `postmortem`, `post-mortem` or `incident` | past incident | `incident://<path>#<section>` |
+| starts with `doc` | technical doc | `doc://<path>#<section>` |
+| anything else | runbook | `runbook://<path>#<section>` |
+
+**Front matter** is optional. Everything in it narrows or labels the document; none of it is required:
+
+```markdown
+---
+type: runbook                 # runbook | postmortem | doc
+services: [payment-service]   # ranks higher in diagnoses of these services
+tags: [database, connection-pool]
+updated: 2026-10-02           # shown with the citation; defaults to the file's modified time
+url: https://wiki.example.com/runbooks/payment-db-pool   # citations link here in the console
+---
+# Payment service: database pool exhausted
+
+## Checks
+1. Compare active connections with the configured maximum.
+```
+
+[`deploy/knowledge-example`](../deploy/knowledge-example) holds a runbook and a postmortem in this format.
+
+**Check before you start.** The check loads the folder the same way the server does, lists what it skipped and why, and runs a sample search. Against the example folder:
+
+```bash
+KNOWLEDGE_DIR=./deploy/knowledge-example docker compose -f docker-compose.yml -f compose.knowledge.yml \
+  run --rm --no-deps mcp-server python -m incident_mcp.knowledge check --service payment-service --query "connection pool timeouts"
+```
+
+```text
+corpus: knowledge-dir-c3f37d08ec7c
+directory: /etc/opspilot/knowledge
+files: 2 loaded, 0 skipped
+sections: 8
+types: runbook 4, past_incident 4, technical_doc 0
+
+search: service=payment-service query='connection pool timeouts'
+  1.00  runbook       https://wiki.example.com/runbooks/payment-db-pool  (Symptoms)
+        p95 latency on `POST /payments` above 800 ms while CPU stays flat.
+  1.00  runbook       https://wiki.example.com/runbooks/payment-db-pool  (Overview)
+        Use this when payment-service slows down because requests wait for a database connection.
+```
+
+A file is skipped, with the reason, when it is over 256 KiB, is not UTF-8, has front matter it can't read, an unknown `type`, or a `url` that is not a plain http(s) link. If nothing in the folder can be read, the MCP server refuses to start rather than silently citing nothing. The `corpus` value changes whenever any indexed text changes. `search_incident_knowledge` returns it, so you can tell which version of your runbooks a diagnosis cited.
+
+Document text is handled like log lines: it is untrusted evidence. Agent-facing results mark it untrusted, and nothing in a document can approve or run an action.
+
 ## Current limits
 
 - **Failure families**: the diagnosis profiles cover eight: connection-pool exhaustion, downstream timeout, CPU saturation, memory leak, deployment regression, consumer lag, retry storm and cache penetration. Other failure modes end as *insufficient evidence* rather than a guess.
 - **Tenancy**: one gateway serves one profile and one telemetry tenant. Namespace/tenant scoping is on the [roadmap](project-reference.md#remaining-roadmap).
 - **Identity**: API tokens are scoped credentials, not per-user SSO. Put the console behind your identity proxy for shared use.
 - **Model reasoning**: off by default. Claude (`ANTHROPIC_API_KEY` + `ANTHROPIC_MODEL`) or OpenAI (`OPENAI_API_KEY` + `OPENAI_MODEL`) can write the hypotheses; see [model reasoning](kubernetes.md#model-reasoning-optional). The retained model benchmark is OpenAI only.
+- **Knowledge search**: matching is lexical (BM25) on Latin letters and digits, with no embeddings. Documents written in other scripts, such as Chinese, are loaded but don't match queries. Documents are read once when the MCP server starts.
 - **Notifications**: one attempt per incident, with no retry queue. Treat the inbox or the list API as the source of truth.
 - **Alert deduplication**: deduplication is in memory, per orchestrator process. Behind several replicas, route the webhook to one of them or rely on Alertmanager grouping.

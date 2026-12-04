@@ -73,6 +73,14 @@ spec:
               value: {{ and .Values.discovery.enabled .Values.discovery.events | quote }}
             - name: MCP_ALLOWED_NAMESPACES
               value: {{ join "," .Values.targetNamespaces | quote }}
+            {{- with .Values.mcpServer.knowledge }}
+            {{- if .configMap }}
+            - name: KNOWLEDGE_DIR
+              value: /etc/opspilot/knowledge
+            - name: KNOWLEDGE_INCLUDE_BUILTIN
+              value: {{ .includeBuiltin | quote }}
+            {{- end }}
+            {{- end }}
           ports:
             - name: http
               containerPort: 8082
@@ -89,5 +97,12 @@ spec:
             {{- include "opspilot.containerSecurity" . | nindent 12 }}
           volumeMounts:
             - {name: tmp, mountPath: /tmp}
+            {{- if .Values.mcpServer.knowledge.configMap }}
+            - {name: knowledge, mountPath: /etc/opspilot/knowledge, readOnly: true}
+            {{- end }}
       volumes:
         - {name: tmp, emptyDir: {}}
+        {{- with .Values.mcpServer.knowledge.configMap }}
+        - name: knowledge
+          configMap: {name: {{ . | quote }}}
+        {{- end }}
