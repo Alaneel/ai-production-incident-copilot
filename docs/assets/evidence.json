@@ -1,7 +1,7 @@
 {
   "measured_at": [
-    "2026-12-04T14:01:29.106072+00:00",
-    "2026-12-04T14:01:30.912073+00:00"
+    "2026-12-04T14:27:43.105271+00:00",
+    "2026-12-04T14:27:45.177914+00:00"
   ],
   "source_scope_verified": true,
   "source_fingerprint_counts": [
@@ -9,8 +9,8 @@
     41
   ],
   "artifacts": [
-    "evals/results/workflow_benchmark_20261204T140129Z_c24900ad.json",
-    "evals/results/cross_service_benchmark_20261204T140130Z_2817b3183e7647dbb5447499fbc5e6da.json"
+    "evals/results/workflow_benchmark_20261204T142743Z_637a7e5d.json",
+    "evals/results/cross_service_benchmark_20261204T142745Z_27ac855df4c44f19a17fa7c33da13887.json"
   ],
   "single_fault_snapshots": {
     "cases": 150,

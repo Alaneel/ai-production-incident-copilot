@@ -26,6 +26,7 @@ from .security import (
     Principal,
     TokenAuthenticator,
 )
+from .knowledge import KnowledgeIndex
 from .tools import ToolRegistry
 
 PROTOCOL_VERSION = "2025-06-18"
@@ -72,8 +73,18 @@ remediator = (
     if os.getenv("KUBERNETES_REMEDIATION_ENABLED", "false").lower() == "true"
     else None
 )
+knowledge_index, knowledge_load = KnowledgeIndex.from_environment()
+if knowledge_load is not None:
+    logger.info(json.dumps({
+        "event": "knowledge_loaded",
+        "corpus": knowledge_index.corpus,
+        "files": knowledge_load.files,
+        "sections": len(knowledge_load.documents),
+        "skipped": [{"path": path, "reason": reason} for path, reason in knowledge_load.skipped[:50]],
+    }))
 registry = ToolRegistry(
     approval_verifier,
+    knowledge_index=knowledge_index,
     gateway=gateway,
     remediator=remediator,
     deployment_reader=(KubernetesDeploymentReader(

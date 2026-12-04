@@ -68,6 +68,17 @@ custom="$(render --set-json 'telemetry.signalProfileJson="{\"name\":\"team\",\"m
 expect_contains "custom profile ConfigMap" "profile.json:" "$custom"
 expect_contains "custom profile path" "/etc/opspilot/custom-profile/profile.json" "$custom"
 
+echo "your own knowledge documents"
+expect_absent "built-in documents by default" "KNOWLEDGE_DIR" "$default"
+knowledge="$(render --set mcpServer.knowledge.configMap=team-runbooks --show-only templates/mcp-server.yaml)"
+expect_contains "knowledge directory" $'name: KNOWLEDGE_DIR\n              value: /etc/opspilot/knowledge' "$knowledge"
+expect_contains "built-in documents left out" $'name: KNOWLEDGE_INCLUDE_BUILTIN\n              value: "false"' "$knowledge"
+expect_contains "ConfigMap volume" 'configMap: {name: "team-runbooks"}' "$knowledge"
+expect_contains "mounted read-only" "{name: knowledge, mountPath: /etc/opspilot/knowledge, readOnly: true}" "$knowledge"
+both="$(render --set mcpServer.knowledge.configMap=team-runbooks --set mcpServer.knowledge.includeBuiltin=true --show-only templates/mcp-server.yaml)"
+expect_contains "built-in documents kept" $'name: KNOWLEDGE_INCLUDE_BUILTIN\n              value: "true"' "$both"
+lint "lint with a knowledge ConfigMap" --set mcpServer.knowledge.configMap=team-runbooks
+
 echo "persistence"
 memory="$(render --set postgres.enabled=false --set orchestrator.replicas=3)"
 expect_absent "no DATABASE_URL without a database" "DATABASE_URL" "$memory"

@@ -91,6 +91,15 @@ orchestrator:
 
 mcpServer:
   replicas: 1
+  # Your own runbooks, postmortems and docs, cited in diagnoses instead of the
+  # built-in demo documents. Name a ConfigMap whose keys are Markdown files:
+  #   kubectl create configmap opspilot-knowledge --from-file=runbooks/
+  # A ConfigMap has no folders, so mark postmortems and docs with front
+  # matter (`type: postmortem`). Documents are read when the pod starts.
+  knowledge:
+    configMap: ""
+    # Keep the built-in demo documents next to yours.
+    includeBuiltin: false
   resources:
     requests: {cpu: 100m, memory: 128Mi}
     limits: {cpu: "1", memory: 512Mi}

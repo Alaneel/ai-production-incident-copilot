@@ -1,0 +1,21 @@
+# Let OpsPilot cite your own runbooks, postmortems and docs.
+#
+#   KNOWLEDGE_DIR=./runbooks docker compose -f docker-compose.yml \
+#     -f compose.knowledge.yml up --build
+#
+# Add `-f compose.connect.yml` as well to use your own telemetry. Check what
+# would be indexed and cited before starting anything:
+#
+#   KNOWLEDGE_DIR=./runbooks docker compose -f docker-compose.yml -f compose.knowledge.yml \
+#     run --rm --no-deps mcp-server python -m incident_mcp.knowledge check \
+#     --service checkout --query "connection pool timeouts"
+#
+# The folder is mounted read-only and read once at start; restart mcp-server
+# after changing it. See docs/integrate.md#7-cite-your-own-runbooks-and-postmortems.
+services:
+  mcp-server:
+    environment:
+      KNOWLEDGE_DIR: /etc/opspilot/knowledge
+      KNOWLEDGE_INCLUDE_BUILTIN: ${KNOWLEDGE_INCLUDE_BUILTIN:-false}
+    volumes:
+      - ${KNOWLEDGE_DIR:?set KNOWLEDGE_DIR to the folder holding your Markdown runbooks}:/etc/opspilot/knowledge:ro

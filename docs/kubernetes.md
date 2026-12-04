@@ -106,6 +106,18 @@ kubectl -n opspilot exec deploy/opspilot-telemetry-gateway -- /gateway check --s
 
 Setting only some of the three URLs fails at render time. It never falls back to a mix of live and fixture data.
 
+## Cite your own runbooks
+
+By default diagnoses cite the built-in demo runbooks. To cite your team's Markdown runbooks, postmortems and docs instead, put them in a ConfigMap and name it:
+
+```bash
+kubectl -n opspilot create configmap opspilot-knowledge --from-file=runbooks/ --from-file=postmortems/
+helm upgrade opspilot deploy/helm/opspilot -n opspilot --reuse-values --set mcpServer.knowledge.configMap=opspilot-knowledge
+kubectl -n opspilot exec deploy/opspilot-mcp-server -- python -m incident_mcp.knowledge check --service checkout --query "pool timeouts"
+```
+
+A ConfigMap is flat, so mark postmortems and docs with `type:` front matter instead of folder names. The MCP server reads the documents when it starts: after changing the ConfigMap, run `kubectl -n opspilot rollout restart deploy/opspilot-mcp-server`. If the ConfigMap yields no readable document, the pod fails to start and its log says why. The [document format](integrate.md#7-cite-your-own-runbooks-and-postmortems) is the same as with Compose.
+
 ## Let it read, then act, in chosen namespaces
 
 | Values | What OpsPilot can do in each `targetNamespaces` entry |
