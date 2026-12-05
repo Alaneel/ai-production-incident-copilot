@@ -7,10 +7,13 @@ distributor:
   receivers:
     otlp:
       protocols:
+        # Only the local process can access gRPC; lab traces use OTLP/HTTP.
         grpc:
-          endpoint: 0.0.0.0:4317
+          endpoint: 127.0.0.1:4317
         http:
           endpoint: 0.0.0.0:4318
+          # Avoid zstd decoder memory exhaustion until Tempo supports the upstream fix.
+          compression_algorithms: ["", "gzip"]
 
 storage:
   trace:
