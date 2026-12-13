@@ -7,3 +7,5 @@ Both current Mantine and legacy React web UIs are retained from the exact offici
 The shipped `go.mod`/`go.sum` are frozen from the actual same-source bootstrap, and final builds use readonly module metadata with SHA256 checks. Runtime notices include the exact source recipe/archive reference, compiler terms, module LICENSE/NOTICE/COPYRIGHT/AUTHORS texts, and versioned covered-source retrieval URLs plus ZIP/h1 hashes. These third-party terms remain separate from OpsPilot's first-party MIT license. Source archive hashes establish consistency; they are not independently verified publisher signatures.
 
 Actual local build, binary/lock/version readback, image-scan and platform/UI/pipeline acceptance results are recorded in OpsPilot's release verification. A recipe alone is not evidence that any other platform or future build passed those gates.
+
+The 2026-12-13 lock update pins klauspost/compress to v1.20.2 for GHSA-fpmh-frq8-7rj8. The historic bootstrap provenance describes the earlier lock; this updated lock has not yet passed a fresh image build and runtime verification.

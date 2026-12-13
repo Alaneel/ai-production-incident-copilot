@@ -10,7 +10,7 @@ RUN test "$(go env GOVERSION)" = go1.26.9 \
 COPY go.mod go.sum ./
 RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build GOFLAGS=-mod=readonly go mod download && GOFLAGS=-mod=readonly go mod verify
 RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build GOWORK=off CGO_ENABLED=0 go build -p=2 -mod=readonly -buildvcs=false -trimpath -tags=netgo -ldflags="-s -w -X github.com/grafana/loki/v3/pkg/util/build.Version=3.7.8 -X github.com/grafana/loki/v3/pkg/util/build.Revision=09e6ce2ff1bdc19763a10265b870c86f51c98655 -X github.com/grafana/loki/v3/pkg/util/build.Branch=opspilot-security" -o /out/loki ./cmd/loki
-RUN echo 'b8e66dda497089691d20f9128a6d51e04698a74536143cea27d42b8a61776024  go.mod' | sha256sum -c - && echo '62c0e13a849e1744e200a7f9de760898bc2300104f0e470ff6897dff0fe48cb4  go.sum' | sha256sum -c -
+RUN echo '3f598097e5e48519f7aafde2635940a7d3f5638e7dea1f09045137351e186a76  go.mod' | sha256sum -c - && echo 'b141c7db686f712530564876281c62b2c3cf1d7a180ed6b69e520241ccb49a08  go.sum' | sha256sum -c -
 RUN cp go.mod /out/go.mod && cp go.sum /out/go.sum
 COPY collect-module-notices.go /tmp/collect-module-notices.go
 RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build GOFLAGS=-mod=readonly go run /tmp/collect-module-notices.go /out/module-notices /out/loki
