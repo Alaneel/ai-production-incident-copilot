@@ -8,4 +8,4 @@ The shipped `go.mod`/`go.sum` are frozen from the actual same-source bootstrap, 
 
 Actual local build, binary/lock/version readback, image-scan and platform/UI/pipeline acceptance results are recorded in OpsPilot's release verification. A recipe alone is not evidence that any other platform or future build passed those gates.
 
-The 2026-12-13 lock update pins klauspost/compress to v1.20.2 for GHSA-fpmh-frq8-7rj8. The historic bootstrap provenance describes the earlier lock; this updated lock has not yet passed a fresh image build and runtime verification.
+The 2026-12-13 lock update pins klauspost/compress to v1.20.2 for GHSA-fpmh-frq8-7rj8. The historic bootstrap provenance describes the earlier lock. On 2026-12-14, the updated image was built for Linux/arm64, its embedded compress version was checked, and it passed a local readiness check using the repository configuration; it has not been published or deployed.
