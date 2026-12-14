@@ -13,7 +13,7 @@ services:
       ORCHESTRATOR_OPERATOR_TOKEN: ${ORCHESTRATOR_OPERATOR_TOKEN:-}
       ORCHESTRATOR_OPERATOR_ACTOR: ${ORCHESTRATOR_OPERATOR_ACTOR:-}
       TELEMETRY_GATEWAY_URL: http://telemetry-gateway:8081
-      TELEMETRY_GATEWAY_TOKEN: ${TELEMETRY_GATEWAY_TOKEN:-local-development-token}
+      TELEMETRY_GATEWAY_TOKEN: ${TELEMETRY_GATEWAY_TOKEN:?Set TELEMETRY_GATEWAY_TOKEN to a unique secret}
       MCP_SERVER_URL: http://mcp-server:8082/mcp
       MCP_READ_TOKEN: ${MCP_READ_TOKEN:-local-read-token}
       MCP_OPERATOR_TOKEN: ${MCP_OPERATOR_TOKEN:-local-operator-token}
@@ -48,7 +48,7 @@ services:
       context: .
       dockerfile: services/telemetry-gateway/Dockerfile
     environment:
-      TELEMETRY_GATEWAY_TOKEN: ${TELEMETRY_GATEWAY_TOKEN:-local-development-token}
+      TELEMETRY_GATEWAY_TOKEN: ${TELEMETRY_GATEWAY_TOKEN:?Set TELEMETRY_GATEWAY_TOKEN to a unique secret}
     ports:
       - "127.0.0.1:8081:8081"
 
@@ -62,7 +62,7 @@ services:
       dockerfile: services/mcp-server/Dockerfile
     environment:
       TELEMETRY_GATEWAY_URL: http://telemetry-gateway:8081
-      TELEMETRY_GATEWAY_TOKEN: ${TELEMETRY_GATEWAY_TOKEN:-local-development-token}
+      TELEMETRY_GATEWAY_TOKEN: ${TELEMETRY_GATEWAY_TOKEN:?Set TELEMETRY_GATEWAY_TOKEN to a unique secret}
       MCP_READ_TOKEN: ${MCP_READ_TOKEN:-local-read-token}
       MCP_OPERATOR_TOKEN: ${MCP_OPERATOR_TOKEN:-local-operator-token}
       MCP_APPROVAL_SECRET: ${MCP_APPROVAL_SECRET:-change-this-in-production}
