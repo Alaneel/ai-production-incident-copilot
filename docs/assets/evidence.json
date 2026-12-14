@@ -1,7 +1,7 @@
 {
   "measured_at": [
-    "2026-12-04T14:27:43.105271+00:00",
-    "2026-12-04T14:27:45.177914+00:00"
+    "2026-12-13T01:08:34.041666+00:00",
+    "2026-12-13T01:08:30.516070+00:00"
   ],
   "source_scope_verified": true,
   "source_fingerprint_counts": [
@@ -9,8 +9,8 @@
     41
   ],
   "artifacts": [
-    "evals/results/workflow_benchmark_20261204T142743Z_637a7e5d.json",
-    "evals/results/cross_service_benchmark_20261204T142745Z_27ac855df4c44f19a17fa7c33da13887.json"
+    "evals/results/workflow_benchmark_20261213T010834Z_22dd568a.json",
+    "evals/results/cross_service_benchmark_20261213T010830Z_255bb689c83041c4baec38789a0cfde0.json"
   ],
   "single_fault_snapshots": {
     "cases": 150,
@@ -132,12 +132,12 @@
       "deploy/images/grafana-security/licenses/zlib-LICENSE": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
       "deploy/images/grafana-security/packages.lock": "fcc2777580c7ead7b5896aeaa9f2eb522189ed18b7adec72f57a234c1ec87ba9",
       "deploy/images/loki-security/.dockerignore": "1293c2472cf341de662cb3855b61516164a319ee6b4641a33f17bd718e8e9cb7",
-      "deploy/images/loki-security/Dockerfile": "fd991be05f23fef5b88ec5dfc0b90ea0b5aae62d3d6ae374e7d4baaae9266cef",
+      "deploy/images/loki-security/Dockerfile": "2cbfd551d533fb28ca7adaed20e46655f9ac79c57f24d342348337e230d3231e",
       "deploy/images/loki-security/LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
       "deploy/images/loki-security/collect-module-notices.go": "aa398786bfa146d39ae98f03ba392f88e92e17f65df0a9460faa99605958e8cf",
-      "deploy/images/loki-security/go.mod": "b8e66dda497089691d20f9128a6d51e04698a74536143cea27d42b8a61776024",
-      "deploy/images/loki-security/go.sum": "62c0e13a849e1744e200a7f9de760898bc2300104f0e470ff6897dff0fe48cb4",
-      "deploy/images/loki-security/source-lock.json": "010ff7b0f9118e8af3c8c59fc3cf2159a020e90911462db474778f9209104605",
+      "deploy/images/loki-security/go.mod": "3f598097e5e48519f7aafde2635940a7d3f5638e7dea1f09045137351e186a76",
+      "deploy/images/loki-security/go.sum": "b141c7db686f712530564876281c62b2c3cf1d7a180ed6b69e520241ccb49a08",
+      "deploy/images/loki-security/source-lock.json": "52e9e1efe1747716679157221d9135bfb078ebaf48b9ddf2de86084e08dfda62",
       "deploy/images/postgres-security/.dockerignore": "a4d19dcda7f31c0b955cd8feb51ffc5623ad03e488cdb2b2e76b32737300d7fb",
       "deploy/images/postgres-security/Dockerfile": "20c31182424f9176c72bc49fb736c35261d94188f18f3558ade19c12cab48d77",
       "deploy/images/postgres-security/gosu/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
@@ -153,14 +153,14 @@
       "deploy/images/postgres-security/licenses/user-LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "deploy/images/postgres-security/user-fixture/user_test.go": "92ed0c87132f2261a2e025c1ca312ab8fb747adb397b67cd2515ba2782b254c6",
       "deploy/images/prometheus-security/.dockerignore": "9970e064093d29aab7bc065b6ed1df3c0b3fbf4ada388ed9b8d8a5634b377c06",
-      "deploy/images/prometheus-security/Dockerfile": "8966a45c3bf4607d53af574ab3b1c217a738d34f1e03de9ebf86c6699f477734",
+      "deploy/images/prometheus-security/Dockerfile": "ed391cfb9258951955bc32e00f046dc65041f528f97c2f4d4a51fe707abbe73a",
       "deploy/images/prometheus-security/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "deploy/images/prometheus-security/NOTICE": "ac9e304462a58a4d71b6488423d4447e614c8b31d517fe24345016522c102a78",
       "deploy/images/prometheus-security/collect-module-notices.go": "aa398786bfa146d39ae98f03ba392f88e92e17f65df0a9460faa99605958e8cf",
-      "deploy/images/prometheus-security/go.mod": "b60a6336aaa752c25634e6fade1f9d93cf1fd2c1a8eb6a4b5f12410fc6706ab1",
-      "deploy/images/prometheus-security/go.sum": "da20753930ec782c0118c15b4b3697bd9bc6baf347ed9a8e5b28f45d69d55eef",
+      "deploy/images/prometheus-security/go.mod": "bccb98577288aafcfa38019cbb3704798d6a7676a02ecea9693305dda8fcadd1",
+      "deploy/images/prometheus-security/go.sum": "035399ed50e325ba08e96bbf6d70768ee67bf617f166e5358b9c1691343fcaf9",
       "deploy/images/prometheus-security/prepare-ui.sh": "ea5c2568ce71bc9a0b023ea62fb3ea23964f4234db960cfa053cb769ade98a85",
-      "deploy/images/prometheus-security/source-lock.json": "d79bd78c50441e5b86296d18fae52fd6e180ecb20472e690faa2593707d6962e",
+      "deploy/images/prometheus-security/source-lock.json": "eca382ee67220b56a1bc6f8cb377d5c607bcfad962ee85b80f87ece4c5d80db7",
       "deploy/images/redis-security/.dockerignore": "b42291f2acfaf84ec05adfab0ef1e489ccf62b7b06163e606abc7dc270b3c618",
       "deploy/images/redis-security/Dockerfile": "140d081a3518221bb12d29502405ee649705c6752b631f4ac2202614d003972c",
       "deploy/images/redis-security/install-patches.sh": "5f43d244fef94ba75780ff5b95010355deb813264297c5e6e0919948d40f4461",
@@ -169,12 +169,12 @@
       "deploy/images/redis-security/licenses/zlib-LICENSE": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
       "deploy/images/redis-security/packages.lock": "f024a63794a695b328168420e8e12213b558543626d1814530914cd314b327b3",
       "deploy/images/tempo-security/.dockerignore": "1293c2472cf341de662cb3855b61516164a319ee6b4641a33f17bd718e8e9cb7",
-      "deploy/images/tempo-security/Dockerfile": "cb1c4b9a94451c1b737b13bd45128b42df015a5bde61fa50d40f7650112095d7",
+      "deploy/images/tempo-security/Dockerfile": "a94c5df002a68a02bed047c7bfdfc6865c02bf739c3c99751d7c9448e5196394",
       "deploy/images/tempo-security/LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
       "deploy/images/tempo-security/collect-module-notices.go": "aa398786bfa146d39ae98f03ba392f88e92e17f65df0a9460faa99605958e8cf",
-      "deploy/images/tempo-security/go.mod": "9cb6128c9498e6115dd00193db5ae1f64d3a62b948364f3a0935b650e3582aa0",
-      "deploy/images/tempo-security/go.sum": "0df95e2ec2695bb0fe4fde294c6ba21c8c822e142720fce5c0271f9b45393414",
-      "deploy/images/tempo-security/source-lock.json": "56cf3f93a58b108736b0aa820d599361edb7958e981c42f516a182896c09e110"
+      "deploy/images/tempo-security/go.mod": "a33c5508d2bc4551651ec4539de47bbf096615c274d2465939ec143816a175a2",
+      "deploy/images/tempo-security/go.sum": "4d9bbe771c5eb1c60f3b42204514513e71167cf1cf5fc1a7cf92941d3353aec2",
+      "deploy/images/tempo-security/source-lock.json": "d08e5859025b835f1ea0ff1d8fd150edcf23ff7cabeb996ac86a0c9a31aba610"
     }
   }
 }

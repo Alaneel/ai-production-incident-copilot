@@ -24,7 +24,8 @@
     "github.com/go-jose/go-jose/v4@v4.1.9",
     "go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.47.0",
     "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.47.0",
-    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.47.0"
+    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.47.0",
+    "github.com/klauspost/compress@v1.20.2"
   ],
-  "status": "GO MODULE SECURITY UPDATE; LOCAL LINUX/ARM64 IMAGE BUILD AND READINESS VERIFIED 2026-11-27; NOT PUBLISHED OR DEPLOYED"
+  "status": "LOCK UPDATED 2026-12-13 FOR GHSA-fpmh-frq8-7rj8; IMAGE BUILD AND RUNTIME NOT YET VERIFIED"
 }
