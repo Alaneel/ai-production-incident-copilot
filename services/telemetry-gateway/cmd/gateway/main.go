@@ -81,6 +81,9 @@ func gatewayToken() (string, error) {
 	if strings.TrimSpace(token) == "" {
 		return "", fmt.Errorf("TELEMETRY_GATEWAY_TOKEN must be set to a non-empty value")
 	}
+	if token == "local-development-token" {
+		return "", fmt.Errorf("TELEMETRY_GATEWAY_TOKEN must not use the known development default")
+	}
 	return token, nil
 }
 
