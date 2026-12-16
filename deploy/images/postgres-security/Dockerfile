@@ -1,8 +1,8 @@
-FROM golang:1.26.9-alpine@sha256:3082400e369fa24d5fc60bca20edab3f6d604e0c5a690ec66b295eff4dd87ade AS gosu-build
+FROM golang:1.26.12-alpine@sha256:d8fb4fff81351d1107e8cf6e1e542e556dcb78bb55e70631c65813e4a4e685dd AS gosu-build
 ARG TARGETARCH
 WORKDIR /src/gosu
 COPY gosu/go.mod gosu/go.sum ./
-RUN test "$(go env GOVERSION)" = go1.26.9 && go mod download && go mod verify
+RUN test "$(go env GOVERSION)" = go1.26.12 && go mod download && go mod verify
 COPY user-fixture/user_test.go /tmp/corrected-user_test.go
 RUN set -eu; \
     cp -R "$(go env GOMODCACHE)/github.com/moby/sys/user@v0.4.1" /tmp/user-tests; \
@@ -40,5 +40,5 @@ LABEL org.opencontainers.image.title="OpsPilot local PostgreSQL 17.11 security d
       org.opencontainers.image.base.name="postgres:17.11-alpine" \
       org.opencontainers.image.base.digest="sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24" \
       dev.opspilot.postgres.gosu.upstream.commit="6456aaa0f3c854d199d0f037f068eb97515b7513" \
-      dev.opspilot.postgres.gosu.toolchain="go1.26.9" \
+      dev.opspilot.postgres.gosu.toolchain="go1.26.12" \
       dev.opspilot.postgres.zlib="1.4-r0"

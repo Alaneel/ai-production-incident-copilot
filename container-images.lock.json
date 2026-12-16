@@ -3,7 +3,7 @@
   "resolution_date_utc": "2026-10-14",
   "base_images": {
     "python": "python:3.13.16-slim-trixie@sha256:70729b46c69b4f1e97c4822c1af3df53a1476cf5ddc6c087c0c10bc3a5678c2f",
-    "go": "golang:1.26.9-alpine@sha256:3082400e369fa24d5fc60bca20edab3f6d604e0c5a690ec66b295eff4dd87ade",
+    "go": "golang:1.26.12-alpine@sha256:d8fb4fff81351d1107e8cf6e1e542e556dcb78bb55e70631c65813e4a4e685dd",
     "gateway_runtime": "gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab",
     "console_build": "node:22.23.3-trixie-slim@sha256:28d03803f09ba76560e273af33beb7eda4ed68fa0698bc9bd15e9a6e35693923"
   },
@@ -43,10 +43,10 @@
     "context": "deploy/images/postgres-security",
     "immutable_parent": "postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
     "gosu_version": "1.19",
-    "gosu_compiler": "go1.26.9",
+    "gosu_compiler": "go1.26.12",
     "moby_user_version": "0.4.1",
     "zlib_version": "1.4-r0",
-    "verified_local_linux_arm64_image_id": "sha256:1fbdf94775da428cbda36d4f3bd8b3727f600b0098ba455deda305616866b1b7"
+    "previous_verified_linux_arm64_image_id_before_20261216_toolchain_update": "sha256:1fbdf94775da428cbda36d4f3bd8b3727f600b0098ba455deda305616866b1b7"
   },
   "redis_security_derivative": {
     "local_image_tag": "opspilot-redis:7.4.12-security-20261127",
@@ -68,52 +68,52 @@
       "context": "deploy/images/collector-security",
       "immutable_parent": "otel/opentelemetry-collector-contrib:0.162.0@sha256:39923a8e431bd1f57be82411999d389fcfe40857492e4365456d97a4c1f74be6",
       "version": "0.162.0",
-      "verified_local_linux_arm64_image_id": "sha256:ef608debcdf600f6a97f84f5fef9a007d7fcc9518c1f2c62587fee13b92598af",
       "lock_sha256": {
         "go.mod": "7702b308279147c771920e2a9a90c8c4adc0096d99ab474be93d673dea7febf4",
         "go.sum": "fe278c48e829ded42df3c6b9dae689f69c0ad5acadf150abdbb503d057932e7d"
       },
-      "native_compiler": "go1.26.9",
-      "license_scope": "Third-party upstream terms, separate from first-party MIT"
+      "native_compiler": "go1.26.12",
+      "license_scope": "Third-party upstream terms, separate from first-party MIT",
+      "previous_verified_linux_arm64_image_id_before_20261216_toolchain_update": "sha256:ef608debcdf600f6a97f84f5fef9a007d7fcc9518c1f2c62587fee13b92598af"
     },
     "tempo": {
       "local_image_tag": "opspilot-tempo:2.10.8-security-20261127",
       "context": "deploy/images/tempo-security",
       "immutable_parent": "grafana/tempo:2.10.8@sha256:f0561deb1c68ec44d6e6e7e4487f30106c4e5e768642077695b37958b105812a",
       "version": "2.10.8",
-      "verified_local_linux_arm64_image_id": "sha256:2fbc945b37219c8177b1b051f650ce44ef6eb730157a3f84c6dfab728aeffcef",
       "lock_sha256": {
         "go.mod": "9cb6128c9498e6115dd00193db5ae1f64d3a62b948364f3a0935b650e3582aa0",
         "go.sum": "0df95e2ec2695bb0fe4fde294c6ba21c8c822e142720fce5c0271f9b45393414"
       },
-      "native_compiler": "go1.26.9",
-      "license_scope": "Third-party upstream terms, separate from first-party MIT"
+      "native_compiler": "go1.26.12",
+      "license_scope": "Third-party upstream terms, separate from first-party MIT",
+      "previous_verified_linux_arm64_image_id_before_20261216_toolchain_update": "sha256:2fbc945b37219c8177b1b051f650ce44ef6eb730157a3f84c6dfab728aeffcef"
     },
     "prometheus": {
       "local_image_tag": "opspilot-prometheus:3.15.0-security-20261115",
       "context": "deploy/images/prometheus-security",
       "immutable_parent": "prom/prometheus:v3.15.0@sha256:efd719c99d83b060d9daefdcf00360461adf279f45ef5391f8d111892118753e",
       "version": "3.15.0",
-      "verified_local_linux_arm64_image_id": "sha256:d390ed51a129846fcad006353018abbaa9edb7c4ea993b318d8e68229d81520d",
       "lock_sha256": {
         "go.mod": "b60a6336aaa752c25634e6fade1f9d93cf1fd2c1a8eb6a4b5f12410fc6706ab1",
         "go.sum": "da20753930ec782c0118c15b4b3697bd9bc6baf347ed9a8e5b28f45d69d55eef"
       },
-      "native_compiler": "go1.27.2",
-      "license_scope": "Third-party upstream terms, separate from first-party MIT"
+      "native_compiler": "go1.27.5",
+      "license_scope": "Third-party upstream terms, separate from first-party MIT",
+      "previous_verified_linux_arm64_image_id_before_20261216_toolchain_update": "sha256:d390ed51a129846fcad006353018abbaa9edb7c4ea993b318d8e68229d81520d"
     },
     "loki": {
       "local_image_tag": "opspilot-loki:3.7.8-security-20261127",
       "context": "deploy/images/loki-security",
       "immutable_parent": "grafana/loki:3.7.8@sha256:1107dd5274e0ada47e42472b7a7e71f3b2a2fe878878108f3e2f9e51528f0193",
       "version": "3.7.8",
-      "verified_local_linux_arm64_image_id": "sha256:e2305572002e87b08a44d6c669e04a0e8ef45633ce55425603f510549c4843c2",
       "lock_sha256": {
         "go.mod": "b8e66dda497089691d20f9128a6d51e04698a74536143cea27d42b8a61776024",
         "go.sum": "62c0e13a849e1744e200a7f9de760898bc2300104f0e470ff6897dff0fe48cb4"
       },
-      "native_compiler": "go1.26.9",
-      "license_scope": "Third-party upstream terms, separate from first-party MIT"
+      "native_compiler": "go1.26.12",
+      "license_scope": "Third-party upstream terms, separate from first-party MIT",
+      "previous_verified_linux_arm64_image_id_before_20261216_toolchain_update": "sha256:e2305572002e87b08a44d6c669e04a0e8ef45633ce55425603f510549c4843c2"
     }
   },
   "grafana_security_derivative": {

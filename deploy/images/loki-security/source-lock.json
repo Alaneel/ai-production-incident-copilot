@@ -8,7 +8,7 @@
   "archive_bytes": 109285129,
   "archive_file": "loki-api-09e6ce2.tar.gz",
   "authentication_scope": "official GitHub TLS + immutable commit/SHA pin; no independent signatureverificationclaim",
-  "compiler_image": "golang:1.26.9-alpine@sha256:3082400e369fa24d5fc60bca20edab3f6d604e0c5a690ec66b295eff4dd87ade",
+  "compiler_image": "golang:1.26.12-alpine@sha256:d8fb4fff81351d1107e8cf6e1e542e556dcb78bb55e70631c65813e4a4e685dd",
   "parent_image": "grafana/loki:3.7.8@sha256:1107dd5274e0ada47e42472b7a7e71f3b2a2fe878878108f3e2f9e51528f0193",
   "security_module_pins": [
     "golang.org/x/net@v0.60.0",

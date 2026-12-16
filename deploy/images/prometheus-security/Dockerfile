@@ -1,8 +1,8 @@
 # Same upstream server source; only reviewed compiler/security module updates.
-FROM golang:1.27.2-alpine@sha256:f92b6ef800e499660581efdabdf25d9d817a9d124eaf900924f0504e7e27e12d AS build
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS build
 ENV GOTOOLCHAIN=local GOWORK=off CGO_ENABLED=0 GOMAXPROCS=4 GOTELEMETRY=off
 WORKDIR /src
-RUN test "$(go env GOVERSION)" = go1.27.2 \
+RUN test "$(go env GOVERSION)" = go1.27.5 \
     && wget -O /tmp/upstream.tar.gz https://api.github.com/repos/prometheus/prometheus/tarball/5241a27fe3c6983549fccc32f6e65917408c63cd \
     && echo '86915195a800d177ed905100e1e9da642ca625dcecbd7d9806f34ba94485ab3b  /tmp/upstream.tar.gz' | sha256sum -c - \
     && tar -xzf /tmp/upstream.tar.gz --strip-components=1 -C /src \
@@ -31,6 +31,6 @@ COPY --from=build /src/web/ui/static/mantine-ui/assets/third-party-licenses.txt 
 COPY --from=build /usr/local/go/LICENSE /usr/share/doc/opspilot-sidecar/Go-LICENSE
 COPY --from=build /usr/local/go/PATENTS /usr/share/doc/opspilot-sidecar/Go-PATENTS
 COPY --from=build /out/go.mod /out/go.sum /usr/share/doc/opspilot-sidecar/
-LABEL dev.opspilot.upstream.commit="5241a27fe3c6983549fccc32f6e65917408c63cd" dev.opspilot.compiler="go1.27.2"
+LABEL dev.opspilot.upstream.commit="5241a27fe3c6983549fccc32f6e65917408c63cd" dev.opspilot.compiler="go1.27.5"
 COPY --from=build /out/module-notices /usr/share/doc/opspilot-sidecar/module-notices
 COPY Dockerfile source-lock.json /usr/share/doc/opspilot-sidecar/source/
