@@ -8,7 +8,7 @@
   "archive_bytes": 29977653,
   "verified_at": "2026-10-13T20:31:50.919341+00:00",
   "authentication_scope": "official GitHub TLS + immutable commit/SHA pin, no independent cryptographic signature claim",
-  "compiler_image": "golang:1.26.9-alpine@sha256:3082400e369fa24d5fc60bca20edab3f6d604e0c5a690ec66b295eff4dd87ade",
+  "compiler_image": "golang:1.26.12-alpine@sha256:d8fb4fff81351d1107e8cf6e1e542e556dcb78bb55e70631c65813e4a4e685dd",
   "parent_image": "grafana/tempo:2.10.8@sha256:f0561deb1c68ec44d6e6e7e4487f30106c4e5e768642077695b37958b105812a",
   "security_module_pins": [
     "golang.org/x/net@v0.60.0",

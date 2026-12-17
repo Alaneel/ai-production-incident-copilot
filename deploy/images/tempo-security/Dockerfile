@@ -1,8 +1,8 @@
 # Same upstream server source; only reviewed compiler/security module updates.
-FROM golang:1.26.9-alpine@sha256:3082400e369fa24d5fc60bca20edab3f6d604e0c5a690ec66b295eff4dd87ade AS build
+FROM golang:1.26.12-alpine@sha256:d8fb4fff81351d1107e8cf6e1e542e556dcb78bb55e70631c65813e4a4e685dd AS build
 ENV GOTOOLCHAIN=local GOWORK=off CGO_ENABLED=0 GOMAXPROCS=4 GOTELEMETRY=off
 WORKDIR /src
-RUN test "$(go env GOVERSION)" = go1.26.9 \
+RUN test "$(go env GOVERSION)" = go1.26.12 \
     && wget -O /tmp/upstream.tar.gz https://api.github.com/repos/grafana/tempo/tarball/f0f3ed59197bfe9f54f3b0f8015ccca112f9e544 \
     && echo '129c0cae5964ce9f02391157ab096a9b68c9bc3185257f6d82d622cbd298d9ba  /tmp/upstream.tar.gz' | sha256sum -c - \
     && tar -xzf /tmp/upstream.tar.gz --strip-components=1 -C /src \
@@ -20,6 +20,6 @@ COPY LICENSE /usr/share/doc/opspilot-sidecar/LICENSE
 COPY --from=build /usr/local/go/LICENSE /usr/share/doc/opspilot-sidecar/Go-LICENSE
 COPY --from=build /usr/local/go/PATENTS /usr/share/doc/opspilot-sidecar/Go-PATENTS
 COPY --from=build /out/go.mod /out/go.sum /usr/share/doc/opspilot-sidecar/
-LABEL dev.opspilot.upstream.commit="f0f3ed59197bfe9f54f3b0f8015ccca112f9e544" dev.opspilot.compiler="go1.26.9"
+LABEL dev.opspilot.upstream.commit="f0f3ed59197bfe9f54f3b0f8015ccca112f9e544" dev.opspilot.compiler="go1.26.12"
 COPY --from=build /out/module-notices /usr/share/doc/opspilot-sidecar/module-notices
 COPY Dockerfile source-lock.json /usr/share/doc/opspilot-sidecar/source/

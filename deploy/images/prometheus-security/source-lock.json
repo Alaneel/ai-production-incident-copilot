@@ -8,7 +8,7 @@
   "archive_bytes": 6160519,
   "verified_at": "2026-10-13T20:31:44.876135+00:00",
   "authentication_scope": "official GitHub TLS + immutable commit/SHA pin, no independent cryptographic signature claim",
-  "compiler_image": "golang:1.27.2-alpine@sha256:f92b6ef800e499660581efdabdf25d9d817a9d124eaf900924f0504e7e27e12d",
+  "compiler_image": "golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1",
   "parent_image": "prom/prometheus:v3.15.0@sha256:efd719c99d83b060d9daefdcf00360461adf279f45ef5391f8d111892118753e",
   "security_module_pins": [
     "golang.org/x/net@v0.60.0",
