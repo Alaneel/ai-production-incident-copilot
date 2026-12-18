@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/example/ai-production-incident-copilot/telemetry-gateway/internal/gateway"
@@ -18,10 +19,10 @@ func main() {
 		os.Exit(runCheck(os.Args[2:]))
 	}
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
-	token := os.Getenv("TELEMETRY_GATEWAY_TOKEN")
-	if token == "" {
-		token = "local-development-token"
-		logger.Warn("using local development token")
+	token, err := gatewayToken()
+	if err != nil {
+		logger.Error("invalid gateway configuration", "error", err)
+		os.Exit(2)
 	}
 
 	profile, err := signalProfile()
@@ -72,6 +73,18 @@ func main() {
 		logger.Error("telemetry gateway stopped", "error", err)
 		os.Exit(1)
 	}
+}
+
+// gatewayToken requires an explicitly configured credential for protected endpoints.
+func gatewayToken() (string, error) {
+	token := os.Getenv("TELEMETRY_GATEWAY_TOKEN")
+	if strings.TrimSpace(token) == "" {
+		return "", fmt.Errorf("TELEMETRY_GATEWAY_TOKEN must be set to a non-empty value")
+	}
+	if token == "local-development-token" {
+		return "", fmt.Errorf("TELEMETRY_GATEWAY_TOKEN must not use the known development default")
+	}
+	return token, nil
 }
 
 // signalProfile loads TELEMETRY_SIGNAL_PROFILE, or the fault-lab default.

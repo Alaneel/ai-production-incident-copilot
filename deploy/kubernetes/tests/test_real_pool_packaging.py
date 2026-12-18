@@ -17,7 +17,8 @@ def compose():
     if shutil.which("docker") is None:
         pytest.skip("Docker Compose CLI required for merge rendering; static contracts still run")
     environment = {**os.environ, "FAULT_INJECTION_TOKEN": "packaging-test-token",
-                   "INCIDENT_LAB_POSTGRES_PASSWORD": "packaging-test-password", "OPENAI_API_KEY": "", "OPENAI_MODEL": ""}
+                   "INCIDENT_LAB_POSTGRES_PASSWORD": "packaging-test-password",
+                   "TELEMETRY_GATEWAY_TOKEN": "packaging-test-gateway-token", "OPENAI_API_KEY": "", "OPENAI_MODEL": ""}
     result = subprocess.run(["docker", "compose", "--env-file", "/dev/null",
         "-f", "docker-compose.yml", "-f", "compose.fault-lab.yml", "-f", "compose.real-pool.yml",
         "config", "--format", "json"], cwd=ROOT, env=environment, capture_output=True, text=True, timeout=15)

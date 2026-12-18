@@ -20,6 +20,12 @@ OpsPilot correlates metrics, logs, traces, dependencies, deployments and runbook
 
 <sub>Console screenshots use the built-in demo incident (no backend connected). The screenshots follow GitHub's light/dark theme; a [phone-width view](docs/screenshots/console-mobile-light.png) is also available. In the running console, **Replay investigation** replays the demo locally step by step, <kbd>⌘K</kbd> opens a command palette, and the evidence timeline reads every track at one instant on hover or with the arrow keys.</sub>
 
+### Telemetry gateway credential
+
+Set a unique `TELEMETRY_GATEWAY_TOKEN` before starting the gateway or Docker Compose.
+For a local shell session, generate one with `export TELEMETRY_GATEWAY_TOKEN="$(openssl rand -hex 32)"`.
+Keep the same value for the gateway, orchestrator, MCP server, and fault-lab tools; store it in your secret manager for persistent deployments. The gateway refuses to start without a non-blank value or with the former known development default. Export this variable when running the fault-lab command-line tools. Do not commit the credential.
+
 ## What makes it worth inspecting
 
 | Engineering problem | Implemented mechanism | Where to inspect |
