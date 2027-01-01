@@ -12,17 +12,17 @@
   "parent_image": "grafana/loki:3.7.8@sha256:1107dd5274e0ada47e42472b7a7e71f3b2a2fe878878108f3e2f9e51528f0193",
   "security_module_pins": [
     "golang.org/x/net@v0.60.0",
-    "go.opentelemetry.io/otel/sdk@v1.47.0",
-    "go.opentelemetry.io/otel/sdk/log@v1.47.0",
-    "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@v0.23.0",
-    "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@v0.23.0",
+    "go.opentelemetry.io/otel/sdk@v1.48.0",
+    "go.opentelemetry.io/otel/sdk/log@v1.48.0",
+    "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@v0.24.0",
+    "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@v0.24.0",
     "go.opentelemetry.io/otel/exporters/stdout/stdoutlog@v0.23.0",
     "github.com/containerd/containerd/v2@v2.2.10",
     "github.com/go-jose/go-jose/v4@v4.1.9",
-    "go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.47.0",
-    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.47.0",
-    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.47.0",
+    "go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.48.0",
+    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.48.0",
+    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.48.0",
     "github.com/klauspost/compress@v1.20.2"
   ],
-  "status": "LOCK UPDATED 2026-12-13 FOR GHSA-fpmh-frq8-7rj8; IMAGE BUILD AND RUNTIME NOT YET VERIFIED"
+  "status": "LOCK UPDATED 2026-12-31 FOR OTEL EXPORTER ADVISORIES; IMAGE BUILD AND RUNTIME VERIFICATION PENDING"
 }
