@@ -86,7 +86,7 @@ cluster_kubectl -n "$namespace" create secret generic incident-copilot-secrets \
   --from-literal=postgres-user=incident \
   --from-literal=postgres-password=local-kind-password \
   --from-literal=database-url=postgresql://incident:local-kind-password@postgres:5432/incident_copilot \
-  --from-literal=telemetry-gateway-token=local-development-token \
+  --from-literal=telemetry-gateway-token="$(openssl rand -hex 32)" \
   --from-literal=mcp-read-token=local-read-token \
   --from-literal=mcp-operator-token=local-operator-token \
   --from-literal=orchestrator-read-token=kind-read-verification-only-000000000001 \
