@@ -10,7 +10,7 @@ RUN test "$(go env GOVERSION)" = go1.26.12 \
 COPY go.mod go.sum ./
 RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build GOFLAGS=-mod=readonly go mod download && GOFLAGS=-mod=readonly go mod verify
 RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build GOWORK=off CGO_ENABLED=0 go build -p=2 -mod=readonly -buildvcs=false -trimpath -tags=netgo -ldflags="-s -w -X main.Version=2.10.8 -X main.Revision=f0f3ed59197bfe9f54f3b0f8015ccca112f9e544 -X main.Branch=opspilot-security" -o /out/tempo ./cmd/tempo
-RUN echo 'a33c5508d2bc4551651ec4539de47bbf096615c274d2465939ec143816a175a2  go.mod' | sha256sum -c - && echo '4d9bbe771c5eb1c60f3b42204514513e71167cf1cf5fc1a7cf92941d3353aec2  go.sum' | sha256sum -c -
+RUN echo '0d20936409dd8813efb7ef2c757159406433a2878524c4178ae78ed66f7586b8  go.mod' | sha256sum -c - && echo '99fed94834a1a3832aa28173c75029fd910c2f15768bbdaab98d5706f5c84134  go.sum' | sha256sum -c -
 RUN cp go.mod /out/go.mod && cp go.sum /out/go.sum
 COPY collect-module-notices.go /tmp/collect-module-notices.go
 RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build GOFLAGS=-mod=readonly go run /tmp/collect-module-notices.go /out/module-notices /out/tempo

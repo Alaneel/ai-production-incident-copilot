@@ -6,7 +6,7 @@ COPY go.mod go.sum LICENSE ./
 RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build test "$(go env GOVERSION)" = go1.26.12 \
     && GOFLAGS=-mod=readonly go mod download && GOFLAGS=-mod=readonly go mod verify \
     && go build -p=2 -mod=readonly -buildvcs=false -trimpath -ldflags='-s -w' -o /out/otelcol-opspilot . \
-    && echo '7702b308279147c771920e2a9a90c8c4adc0096d99ab474be93d673dea7febf4  go.mod' | sha256sum -c - && echo 'fe278c48e829ded42df3c6b9dae689f69c0ad5acadf150abdbb503d057932e7d  go.sum' | sha256sum -c -
+    && echo '1f83ebd3e6a4efb87de77509b5a2d62ad0db7e45be7042f1c3891fec378bf195  go.mod' | sha256sum -c - && echo '4e16ab4970ae4511d79ea238684535095cbefac78a60fb2171322339996ccf2e  go.sum' | sha256sum -c -
 COPY collect-module-notices.go /tmp/collect-module-notices.go
 RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build GOFLAGS=-mod=readonly go run /tmp/collect-module-notices.go /out/module-notices /out/otelcol-opspilot
 FROM otel/opentelemetry-collector-contrib:0.162.0@sha256:39923a8e431bd1f57be82411999d389fcfe40857492e4365456d97a4c1f74be6

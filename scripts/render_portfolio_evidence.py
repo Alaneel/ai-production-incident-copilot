@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from evals.release_provenance import locked_runtime_versions, release_recipe_fingerprints  # noqa: E402
-WORKFLOW = 'evals/results/workflow_benchmark_20261216T011243Z_a7408642.json'
-CROSS = 'evals/results/cross_service_benchmark_20261216T011240Z_a23645e9772149bb90fd5754ba4406e3.json'
+WORKFLOW = 'evals/results/workflow_benchmark_20270101T011040Z_2f863c7e.json'
+CROSS = 'evals/results/cross_service_benchmark_20270101T011036Z_dc18713a53ab4133bcec202e682b7d5b.json'
 
 
 def sha(path: Path) -> str:
