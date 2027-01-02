@@ -8,3 +8,4 @@
 !go.mod
 !go.sum
 !dependency-lock-provenance.json
+!tracing_compat_test.go

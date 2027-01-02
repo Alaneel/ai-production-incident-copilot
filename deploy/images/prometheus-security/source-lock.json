@@ -11,12 +11,12 @@
   "compiler_image": "golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1",
   "parent_image": "prom/prometheus:v3.15.0@sha256:efd719c99d83b060d9daefdcf00360461adf279f45ef5391f8d111892118753e",
   "security_module_pins": [
-    "golang.org/x/net@v0.60.0",
-    "go.opentelemetry.io/otel/sdk@v1.47.0",
-    "go.opentelemetry.io/otel/log@v1.47.0",
+    "golang.org/x/net@v0.63.0",
+    "go.opentelemetry.io/otel/sdk@v1.48.0",
+    "go.opentelemetry.io/otel/log@v1.48.0",
     "github.com/klauspost/compress@v1.20.2"
   ],
-  "status": "LOCK UPDATED 2026-12-13 FOR GHSA-fpmh-frq8-7rj8; IMAGE BUILD AND RUNTIME NOT YET VERIFIED",
+  "status": "PENDING VALIDATION: OTel 1.48 security update; yaml rc.6 replacement and upstream semconv patch require compatibility and image verification",
   "ui_asset": {
     "version": "3.15.0",
     "release_url": "https://github.com/prometheus/prometheus/releases/tag/v3.15.0",
@@ -31,5 +31,9 @@
     ],
     "scope": "Official published asset+upstream checksum+GitHub API asset digest; no independent signature claim",
     "verified_at_utc": "2026-10-14T12:57:15.296821+00:00"
+  },
+  "local_source_patch": {
+    "upstream_commit": "b541432bd46c7be1a617311898413422bfed78b5",
+    "scope": "tracing semantic-convention import 1.43.0 to 1.45.0"
   }
 }
