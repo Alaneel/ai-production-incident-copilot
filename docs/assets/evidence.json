@@ -1,7 +1,7 @@
 {
   "measured_at": [
-    "2027-01-01T01:10:40.262487+00:00",
-    "2027-01-01T01:10:36.511446+00:00"
+    "2027-01-02T01:20:51.360763+00:00",
+    "2027-01-02T01:20:47.770131+00:00"
   ],
   "source_scope_verified": true,
   "source_fingerprint_counts": [
@@ -9,8 +9,8 @@
     41
   ],
   "artifacts": [
-    "evals/results/workflow_benchmark_20270101T011040Z_2f863c7e.json",
-    "evals/results/cross_service_benchmark_20270101T011036Z_dc18713a53ab4133bcec202e682b7d5b.json"
+    "evals/results/workflow_benchmark_20270102T012051Z_5400b858.json",
+    "evals/results/cross_service_benchmark_20270102T012047Z_69951b03c3824674b359ef0cc2d084fa.json"
   ],
   "single_fault_snapshots": {
     "cases": 150,
@@ -152,15 +152,16 @@
       "deploy/images/postgres-security/licenses/sys-PATENTS": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
       "deploy/images/postgres-security/licenses/user-LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "deploy/images/postgres-security/user-fixture/user_test.go": "92ed0c87132f2261a2e025c1ca312ab8fb747adb397b67cd2515ba2782b254c6",
-      "deploy/images/prometheus-security/.dockerignore": "9970e064093d29aab7bc065b6ed1df3c0b3fbf4ada388ed9b8d8a5634b377c06",
-      "deploy/images/prometheus-security/Dockerfile": "f759bf9123c3ad0997492711114077ea809e72b882e2ffe7f0479068d617b340",
+      "deploy/images/prometheus-security/.dockerignore": "abed2adbfb46fbfc8f299284481ea321f4ad4c668fe3fd1f9f410a7841c5f376",
+      "deploy/images/prometheus-security/Dockerfile": "99f85a2ba5221b3887c1b9f2c8abeb2062126d57bbf34aa87b551102d64b9460",
       "deploy/images/prometheus-security/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "deploy/images/prometheus-security/NOTICE": "ac9e304462a58a4d71b6488423d4447e614c8b31d517fe24345016522c102a78",
       "deploy/images/prometheus-security/collect-module-notices.go": "aa398786bfa146d39ae98f03ba392f88e92e17f65df0a9460faa99605958e8cf",
-      "deploy/images/prometheus-security/go.mod": "bccb98577288aafcfa38019cbb3704798d6a7676a02ecea9693305dda8fcadd1",
-      "deploy/images/prometheus-security/go.sum": "035399ed50e325ba08e96bbf6d70768ee67bf617f166e5358b9c1691343fcaf9",
+      "deploy/images/prometheus-security/go.mod": "54458b31f2e70ee03bb1e3ea25d4fe89b7cd93798145a5e0f91e4c9a3d15766f",
+      "deploy/images/prometheus-security/go.sum": "e112058e212b796c5b431e72377abee803f41ac694c8f90a52664ba42c1c4af5",
       "deploy/images/prometheus-security/prepare-ui.sh": "ea5c2568ce71bc9a0b023ea62fb3ea23964f4234db960cfa053cb769ade98a85",
-      "deploy/images/prometheus-security/source-lock.json": "575f29ccf2ac952857c5e7ce8fb5ba475bb2ef0f8967ebb11b2c88f8fab0c07e",
+      "deploy/images/prometheus-security/source-lock.json": "43ea1ab6804f9d66b797595a3c0d57c1e3b97ee25857547155a68313a8a470ce",
+      "deploy/images/prometheus-security/tracing_compat_test.go": "74992e97c6084d6245f81949ea028bf59da10367faa34ad79012718fff668c05",
       "deploy/images/redis-security/.dockerignore": "b42291f2acfaf84ec05adfab0ef1e489ccf62b7b06163e606abc7dc270b3c618",
       "deploy/images/redis-security/Dockerfile": "140d081a3518221bb12d29502405ee649705c6752b631f4ac2202614d003972c",
       "deploy/images/redis-security/install-patches.sh": "5f43d244fef94ba75780ff5b95010355deb813264297c5e6e0919948d40f4461",

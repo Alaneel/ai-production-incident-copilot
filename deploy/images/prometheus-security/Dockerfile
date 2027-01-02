@@ -13,11 +13,17 @@ RUN wget -O /tmp/upstream-ui.tar.gz https://github.com/prometheus/prometheus/rel
     && rm /tmp/upstream-ui.tar.gz
 COPY prepare-ui.sh /tmp/prepare-ui.sh
 RUN sh /tmp/prepare-ui.sh
+# Apply upstream OTel semantic-convention fix (prometheus/prometheus@b541432).
+# Refuse unexpected source rather than silently patching a different version.
+RUN test "$(grep -c 'semconv/v1.43.0' tracing/tracing.go)" = 1 \
+    && sed -i 's|semconv/v1.43.0|semconv/v1.45.0|' tracing/tracing.go
 COPY go.mod go.sum ./
 RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build GOFLAGS=-mod=readonly go mod download && GOFLAGS=-mod=readonly go mod verify
+COPY tracing_compat_test.go /src/tracing/otel_upgrade_integration_test.go
+RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build GOFLAGS=-mod=readonly go test -count=1 -run 'TestExporterUpgradeEndToEnd|TestInstallingNewTracerProvider|TestTracerProviderShutdown' ./tracing
 RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build GOWORK=off CGO_ENABLED=0 go build -p=2 -mod=readonly -buildvcs=false -trimpath -tags=netgo,builtinassets -ldflags="-s -w -X github.com/prometheus/common/version.Version=3.15.0 -X github.com/prometheus/common/version.Revision=5241a27fe3c6983549fccc32f6e65917408c63cd" -o /out/prometheus ./cmd/prometheus \
     && GOWORK=off CGO_ENABLED=0 go build -p=2 -mod=readonly -buildvcs=false -trimpath -ldflags="-s -w -X github.com/prometheus/common/version.Version=3.15.0 -X github.com/prometheus/common/version.Revision=5241a27fe3c6983549fccc32f6e65917408c63cd" -o /out/promtool ./cmd/promtool
-RUN echo 'bccb98577288aafcfa38019cbb3704798d6a7676a02ecea9693305dda8fcadd1  go.mod' | sha256sum -c - && echo '035399ed50e325ba08e96bbf6d70768ee67bf617f166e5358b9c1691343fcaf9  go.sum' | sha256sum -c -
+RUN echo '54458b31f2e70ee03bb1e3ea25d4fe89b7cd93798145a5e0f91e4c9a3d15766f  go.mod' | sha256sum -c - && echo 'e112058e212b796c5b431e72377abee803f41ac694c8f90a52664ba42c1c4af5  go.sum' | sha256sum -c -
 RUN cp go.mod /out/go.mod && cp go.sum /out/go.sum
 COPY collect-module-notices.go /tmp/collect-module-notices.go
 RUN --mount=type=cache,id=opspilot-public-sidecar-modules-20261014,target=/go/pkg/mod --mount=type=cache,id=opspilot-public-sidecar-build-20261014,target=/root/.cache/go-build GOFLAGS=-mod=readonly go run /tmp/collect-module-notices.go /out/module-notices /out/prometheus /out/promtool

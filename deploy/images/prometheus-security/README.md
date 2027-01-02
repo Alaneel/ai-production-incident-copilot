@@ -1,6 +1,6 @@
 # Prometheus 3.15.0 security derivative
 
-Uses unchanged upstream server source at commit `5241a27fe3c6983549fccc32f6e65917408c63cd` and the exact published runtime parent. The recipe verifies the immutable source archive SHA256, builds with Go 1.27.2 and changes only the listed security module versions. Source license/NOTICE and compiler licenses remain in the runtime filesystem. Original entrypoint, user, directories and configuration are inherited.
+Uses upstream server source at commit `5241a27fe3c6983549fccc32f6e65917408c63cd` and the exact published runtime parent. The recipe verifies the source archive SHA256, applies a one-line upstream tracing compatibility patch, and builds with Go 1.27.5 and the listed security module versions. Source license/NOTICE and compiler licenses remain in the runtime filesystem. Original entrypoint, user, directories and configuration are inherited.
 
 Both current Mantine and legacy React web UIs are retained from the exact official `prometheus-web-ui-3.15.0.tar.gz` release asset. Its SHA256 matches GitHub's asset digest and the upstream `sha256sums.txt`. The small preparation helper follows the upstream deterministic gzip/embed scheme; it does not change UI source, dependencies or capabilities. Included JavaScript license text is retained in the runtime as well as the embedded asset set. No Node build or UI feature removal is used.
 
@@ -9,3 +9,5 @@ The shipped `go.mod`/`go.sum` are frozen from the actual same-source bootstrap, 
 Actual local build, binary/lock/version readback, image-scan and platform/UI/pipeline acceptance results are recorded in OpsPilot's release verification. A recipe alone is not evidence that any other platform or future build passed those gates.
 
 The 2026-12-13 lock update pins klauspost/compress to v1.20.2 for GHSA-fpmh-frq8-7rj8. The historic bootstrap provenance describes the earlier lock. On 2026-12-14, the updated image was built for Linux/arm64, its embedded compress version was checked, and it passed a local readiness check using the repository configuration; it has not been published or deployed.
+
+The pending OTel exporter upgrade to 1.48.0 includes the one-line tracing semantic-convention update from [upstream commit b541432](https://github.com/prometheus/prometheus/commit/b541432bd46c7be1a617311898413422bfed78b5). The module graph pins `go.yaml.in/yaml/v4` to the original v4.0.0-rc.6 through a replacement because the current libopenapi uses an API removed in v4.0.0; this is lower than grpc-gateway's declared v4.0.0 and remains a compatibility risk. The build tests tracing and HTTP/gRPC OTLP export. This update is pending image and runtime verification.
